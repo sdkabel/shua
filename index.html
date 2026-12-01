@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shuā">
+<title>Shuā 刷 — scroll Chinese videos, learn words</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="brand-zh">刷</span> Shuā</div>
+  <div class="stats">
+    <span id="stat-streak" title="Correct answers in a row">🔥 0</span>
+    <span id="stat-known" title="Words you know">📗 0</span>
+  </div>
+  <div class="top-actions">
+    <button id="btn-add" class="icon-btn" aria-label="Add clips">＋</button>
+    <button id="btn-menu" class="icon-btn" aria-label="Library and settings">☰</button>
+  </div>
+</header>
+
+<div id="processing-pill" hidden></div>
+
+<main id="feed" aria-live="polite"></main>
+
+<input id="file-input" type="file" accept="video/*,audio/*" multiple hidden>
+
+<!-- Word detail sheet (tap a word in the subtitles) -->
+<div id="word-sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <button class="sheet-close" aria-label="Close">✕</button>
+    <div class="ws-hanzi"></div>
+    <div class="ws-pinyin"></div>
+    <div class="ws-english"></div>
+    <div class="ws-meta"></div>
+    <div class="ws-actions">
+      <button class="btn ws-replay">▶ Replay line</button>
+      <button class="btn btn-primary ws-practice">★ Quiz me on this</button>
+    </div>
+  </div>
+</div>
+
+<!-- Library and settings sheet -->
+<div id="menu-sheet" class="sheet" hidden>
+  <div class="sheet-card sheet-tall">
+    <button class="sheet-close" aria-label="Close">✕</button>
+    <nav class="tabs">
+      <button data-tab="clips" class="active">Clips</button>
+      <button data-tab="words">My words</button>
+      <button data-tab="settings">Settings</button>
+      <button data-tab="help">How to</button>
+    </nav>
+    <section data-panel="clips">
+      <button class="btn btn-primary wide" id="btn-add-2">＋ Add clips</button>
+      <ul id="clip-list"></ul>
+    </section>
+    <section data-panel="words" hidden>
+      <div id="word-summary"></div>
+      <ul id="word-list"></ul>
+    </section>
+    <section data-panel="settings" hidden>
+      <label class="setting"><span>Pinyin above subtitles</span><input type="checkbox" id="set-pinyin"></label>
+      <label class="setting"><span>Subtitles on videos</span><input type="checkbox" id="set-subs"></label>
+      <label class="setting"><span>Quiz cards after each video</span>
+        <select id="set-quizcount"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+      <label class="setting"><span>Video speed</span>
+        <select id="set-speed"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1">1×</option></select></label>
+      <label class="setting"><span>Speech model</span>
+        <select id="set-model">
+          <option value="auto">Auto</option>
+          <option value="base">Fast (smaller download, ~80 MB)</option>
+          <option value="small">Accurate (~250 MB, best on a laptop)</option>
+        </select></label>
+      <p class="hint" id="model-hint"></p>
+      <p class="hint" id="storage-hint"></p>
+      <button class="btn danger wide" id="btn-reset">Reset word progress</button>
+    </section>
+    <section data-panel="help" hidden>
+      <h3>Getting clips into Shuā</h3>
+      <ol class="help">
+        <li><b>Douyin, Kuaishou, Xiaohongshu:</b> tap Share → <i>Save video</i> (保存本地 / 保存视频). It lands in your Photos.</li>
+        <li><b>Bilibili or anything without a save button:</b> use your phone's screen recording while the video plays (sound on).</li>
+        <li>In Shuā, tap <b>＋</b> and pick the clips. You can select many at once.</li>
+        <li>Each clip is transcribed on your device. Keep Shuā open while it works. The first clip also downloads the speech model once.</li>
+      </ol>
+      <h3>Tips</h3>
+      <ul class="help">
+        <li>Short clips with lots of talking work best: vlogs, street interviews, food reviews, explainers.</li>
+        <li>Songs and clips that are mostly music transcribe badly.</li>
+        <li>Tap any word in the subtitles for pinyin and meaning. ★ adds it to your quizzes.</li>
+        <li>Missed words come back sooner. Words you get right keep spacing out until they count as known.</li>
+        <li>Add Shuā to your home screen (Share → Add to Home Screen) so it opens full screen.</li>
+      </ul>
+      <p class="hint">Dictionary: CC-CEDICT (CC BY-SA 4.0) and complete-hsk-vocabulary (MIT). Speech model: OpenAI Whisper running in your browser via transformers.js. Your clips stay on this device.</p>
+    </section>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install the Shuā Chrome extension</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #0b0b0f; color: #f4f4f6; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 28px; margin: 0 0 6px; } .zh { color: #ff5a4e; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .dl { display: inline-block; background: #ff5a4e; color: #fff; font-weight: 700; padding: 12px 20px; border-radius: 12px; text-decoration: none; margin: 14px 0 22px; }
+  ol li { margin-bottom: 12px; } code { background: #20202a; padding: 2px 6px; border-radius: 6px; }
+  .muted { color: #a3a3b2; font-size: 15px; } h2 { font-size: 20px; margin-top: 30px; }
+</style>
+</head>
+<body><main>
+<h1><span class="zh">刷</span> Shuā for Chrome</h1>
+<p class="muted">Tappable pinyin subtitles and quick vocab quizzes on Chinese videos on YouTube (including Shorts) and Bilibili.</p>
+<a class="dl" href="shua-extension.zip" download>⬇ Download shua-extension.zip</a>
+
+<h2>Install (one time, about 2 minutes)</h2>
+<ol>
+  <li>Open your <b>Downloads</b> folder, right-click <code>shua-extension.zip</code> and choose <b>Extract All…</b>, then <b>Extract</b>. You get a folder named <code>shua-extension</code>. Keep it somewhere it won't be deleted; Chrome loads the extension from that folder.</li>
+  <li>In Chrome, open a new tab and go to <code>chrome://extensions</code>. You have to type it into the address bar; links can't open that page.</li>
+  <li>Turn on <b>Developer mode</b> with the switch in the top-right corner.</li>
+  <li>Click <b>Load unpacked</b> (top-left) and select the <code>shua-extension</code> folder from step 1, the one with <code>manifest.json</code> directly inside it.</li>
+  <li>Click the puzzle-piece icon in Chrome's toolbar and pin <b>Shuā</b> so its settings are one click away.</li>
+</ol>
+
+<h2>Use it</h2>
+<ol>
+  <li>Open a Chinese video on YouTube or Bilibili. A small <span class="zh">刷</span> badge on the video says whether it found Chinese subtitles.</li>
+  <li>Click any word in the subtitles for pinyin and meaning. ★ adds it to your quizzes.</li>
+  <li>A quiz appears after each Short and every 3 minutes on longer videos. Keys: <b>1–4</b> answer, <b>R</b> replay the line, <b>Enter</b> continue, <b>Esc</b> skip.</li>
+  <li><b>Finding videos:</b> on YouTube, search a Chinese topic (for example <code>中文 vlog</code>, <code>街头采访</code>, <code>美食</code>), open <b>Filters</b> and choose <b>Subtitles/CC</b>. On Bilibili, log in; most videos then get AI subtitles.</li>
+</ol>
+
+<h2>Updating</h2>
+<p>When a new version is out, download the zip again, extract it over the old folder, and click the ↻ reload icon on the Shuā card in <code>chrome://extensions</code>.</p>
+<p class="muted">Shuā only reads the subtitles the site already sends to your browser. It doesn't download videos, and your progress stays in your browser.</p>
+</main></body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="zh logo">刷</span> Shuā</div>
+  <label class="master"><input type="checkbox" id="enabled"> On</label>
+</header>
+<div class="stats" id="stats"></div>
+<nav class="tabs">
+  <button data-tab="settings" class="active">Settings</button>
+  <button data-tab="words">My words</button>
+  <button data-tab="help">How to</button>
+</nav>
+<section data-panel="settings">
+  <label class="row"><span>YouTube (incl. Shorts)</span><input type="checkbox" id="yt"></label>
+  <label class="row"><span>Bilibili</span><input type="checkbox" id="bili"></label>
+  <label class="row"><span>Turn on Chinese captions automatically</span><input type="checkbox" id="autoCaptions"></label>
+  <label class="row"><span>Shuā subtitles over the video</span><input type="checkbox" id="subs"></label>
+  <label class="row"><span>Pinyin above words</span><input type="checkbox" id="pinyin"></label>
+  <label class="row"><span>Hide the site's own subtitles</span><input type="checkbox" id="hideNative"></label>
+  <label class="row"><span>Quiz after each Short</span><input type="checkbox" id="quizShorts"></label>
+  <label class="row"><span>Quiz break on longer videos</span>
+    <select id="breakMinutes"><option value="0">Off</option><option value="2">Every 2 min</option><option value="3">Every 3 min</option><option value="5">Every 5 min</option><option value="10">Every 10 min</option></select></label>
+  <label class="row"><span>Questions per break</span>
+    <select id="quizCount"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+</section>
+<section data-panel="words" hidden>
+  <ul id="words"></ul>
+</section>
+<section data-panel="help" hidden>
+  <ol>
+    <li>Open a Chinese video on YouTube or Bilibili. YouTube Shorts work too.</li>
+    <li>Shuā turns on Chinese captions when the video has them. A small 刷 badge on the video shows the result.</li>
+    <li>Hover or click any word in the subtitles for pinyin and meaning. ★ adds it to your quizzes.</li>
+    <li>A short quiz appears after each Short and every few minutes on longer videos. Keys: 1–4 to answer, R to replay the line, Enter to continue, Esc to skip.</li>
+    <li><b>Bilibili:</b> log in to get its AI subtitles. Videos with subtitles burned into the picture can't be read.</li>
+    <li>To find videos, search YouTube for Chinese topics with the CC filter, or try 中文字幕 vlog.</li>
+  </ol>
+  <p class="muted">Progress syncs with the Shuā web app when you open it in this browser.</p>
+</section>
+<script src="engine.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -4,6 +4,15 @@ Scroll Chinese videos and learn the words in them. You save short clips from Dou
 
 **App:** https://sdkabel.github.io/shua/
 
+## Chrome extension (YouTube + Bilibili)
+
+`extension/` is a Chrome extension that brings the same subtitles and quizzes to YouTube (including Shorts) and Bilibili while you browse them normally. Install steps: https://sdkabel.github.io/shua/extension.html
+
+- **Subtitles:** it reads the Chinese subtitle file the site already sends to the browser (YouTube captions; Bilibili AI subtitles, which require being logged in). On YouTube it switches on a Chinese caption track when one exists. If no file is caught, it falls back to reading the on-screen subtitles.
+- **Quiz breaks:** after each Short plays through once, and every few minutes on longer videos (configurable). Listening questions replay the line from the video.
+- **Progress:** stored in `chrome.storage`. It merges with the web app's progress when you open the web app in the same browser.
+- **Packaging:** after changing `extension/` (or `data/dict.json`, which must be copied to `extension/dict.json`), rebuild `shua-extension.zip` with `cd extension && zip -r ../shua-extension.zip .`
+
 ## How it works
 
 - **Transcription runs in your browser.** OpenAI's Whisper model runs on-device through [transformers.js](https://github.com/huggingface/transformers.js). The model downloads once (about 80 MB for Fast, 250 MB for Accurate) and is cached after that. Clips never leave the device.

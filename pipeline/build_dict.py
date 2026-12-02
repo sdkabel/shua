@@ -13,6 +13,8 @@ CACHE = os.path.join(ROOT, ".cache")
 sys.path.insert(0, HERE)
 from annotate import Annotator, OVERRIDES  # noqa: E402
 
+TOP_N = 45000
+
 FILES = {
     "hsk.json": "https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/complete.json",
     "cedict.txt.gz": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
@@ -25,8 +27,20 @@ def main():
         if not os.path.exists(p):
             open(p, "wb").write(requests.get(url, timeout=120).content)
     ann = Annotator(CACHE)
+    # Keep the dictionary small enough to load fast on a phone: every HSK
+    # word, every single character, plus the most frequent CEDICT words by
+    # jieba's corpus frequency.
+    import jieba
+    freq = {}
+    with open(os.path.join(os.path.dirname(jieba.__file__), "dict.txt"), encoding="utf-8") as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) >= 2:
+                freq[parts[0]] = int(parts[1])
+    common = set(sorted((w for w in ann.cedict if w in freq), key=lambda w: -freq[w])[:TOP_N])
+    keep = set(ann.hsk) | set(OVERRIDES) | {w for w in ann.cedict if len(w) == 1} | common
     words = {}
-    for w in set(ann.hsk) | set(ann.cedict) | set(OVERRIDES):
+    for w in keep:
         if len(w) > 6:
             continue
         e = ann.lookup(w)

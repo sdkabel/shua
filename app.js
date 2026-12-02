@@ -889,10 +889,42 @@ async function drainShareInbox() {
   if (files.length) addFiles(files);
 }
 
+// Download the dictionary with a visible progress count. If no bytes arrive
+// for 20 seconds, give up and offer a retry instead of hanging.
+async function loadDict(onProgress) {
+  const ctrl = new AbortController();
+  let idle = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch('data/dict.json?v=2', { signal: ctrl.signal });
+    if (!res.ok) throw new Error(`Dictionary download failed (HTTP ${res.status})`);
+    if (!res.body?.getReader) return await res.json();
+    const reader = res.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      clearTimeout(idle); idle = setTimeout(() => ctrl.abort(), 20000);
+      onProgress(got);
+    }
+    const all = new Uint8Array(got);
+    let off = 0;
+    for (const p of parts) { all.set(p, off); off += p.length; }
+    return JSON.parse(new TextDecoder().decode(all));
+  } catch (e) {
+    throw new Error(e.name === 'AbortError' ? 'The dictionary download stalled. Check your connection and try again.' : e.message);
+  } finally { clearTimeout(idle); }
+}
+
 async function init() {
   setupObserver();
-  feed.append(renderInfoCard('<div class="big-zh">刷</div><h2>Loading dictionary…</h2>'));
-  const [d, all] = await Promise.all([fetch('data/dict.json').then((r) => r.json()), db.all()]);
+  const loading = renderInfoCard('<div class="big-zh">刷</div><h2>Loading dictionary…</h2><p class="dl" style="text-align:center">Starting download</p>');
+  feed.append(loading);
+  const dl = $('.dl', loading);
+  const [d, all] = await Promise.all([
+    loadDict((n) => (dl.textContent = `${(n / 1e6).toFixed(1)} MB downloaded (about 2.6 MB total, one time only)`)),
+    db.all(),
+  ]);
   DICT = d.w; T2S = d.t2s;
   buildPools();
   clips = all;
@@ -905,7 +937,8 @@ async function init() {
 init().catch((e) => {
   console.error(e);
   feed.innerHTML = '';
-  feed.append(renderInfoCard(`<h2>Something went wrong loading Shuā</h2><p>${esc(e.message || e)}</p>`));
+  feed.append(renderInfoCard(`<h2>Shuā couldn't finish loading</h2><p>${esc(e.message || e)}</p>`,
+    el('button', { class: 'btn btn-primary wide', onclick: () => location.reload() }, 'Try again')));
 });
 
 // Exposed for debugging in the console.

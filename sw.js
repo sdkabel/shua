@@ -1,6 +1,6 @@
 // Shuā service worker: offline app shell + Android share-target inbox.
-const CACHE = 'shua-v1';
-const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'asr-worker.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/dict.json'];
+const CACHE = 'shua-v2';
+const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'asr-worker.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];  // dict.json is cached on first use, not downloaded twice
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   // Dictionary: cache first (large, rarely changes). Everything else: network first.
   if (url.pathname.endsWith('/data/dict.json')) {
-    e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put(e.request, c)); return r; })));
+    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put(e.request, c)); return r; })));
     return;
   }
   e.respondWith(fetch(e.request).then((r) => {
